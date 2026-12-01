@@ -1,7 +1,13 @@
 # Battlefront Eternal relay
 
-GPL-3.0-only deployment tooling for the pinned upstream coturn image. Coturn and
-its dependencies retain their own licenses. No custom encryption or relay protocol.
+The GPL-3.0-only TURN relay deployment tooling (built around the pinned
+upstream coturn image) for
+[Battlefront Eternal](https://github.com/centrevilletech/battlefront-eternal)
+(<https://battlefronteternal.com>). It forwards end-to-end encrypted UDP game
+traffic for both *Star Wars: Battlefront* (2004) and *Star Wars: Battlefront II*
+(2005) servers whenever players behind routers or carrier-grade NAT cannot
+reach a server directly. Coturn and its dependencies retain their own licenses.
+No custom encryption or relay protocol.
 
 `npm test` validates configuration constraints. Build the Dockerfile, then deploy
 `docker-compose.portainer.production.yml` through Portainer. Supply an immutable
