@@ -14,14 +14,16 @@ No custom encryption or relay protocol.
 `APP_IMAGE` and a 64-character hex `TURN_SECRET` shared with the master. The public
 IPv4/IPv6 values in Compose are Aldine's addresses.
 
-Listeners: UDP/TCP 3478, TLS TCP 5349, allocations UDP 49160–49415. TCP 80/443
+Listeners: UDP/TCP 3478, TLS TCP 5349, allocations UDP 49160–51207. TCP 80/443
 remain with the existing web proxy. TURN over TCP is a client-to-relay fallback;
 `no-tcp-relay` disables RFC 6062 peer TCP allocations, not this fallback.
-The limit is 160 allocations total and four per temporary username, with
-256 KiB/s per session and a 10 MiB/s aggregate configuration cap. The 256-port
-allocation pool accommodates 64 fully relayed peers using an allocation at each
-end, with room for reconnects. This provisions slots; it does not certify
-64-player gameplay performance. The production container may use up to two CPU cores and
+The limit is 1,000 allocations total and four per temporary username, with
+1 MiB/s per session per direction and capacity reserved for all 1,000. The
+2,048-port pool leaves room for reconnects. A relayed player uses one
+allocation, or two when both ends relay; players who connect directly use none.
+CPU runs out before slots
+do: in a load test on older server cores, two cores carried 200 players at
+full 64-player battle traffic with 0.1% loss, and three cores lost 9% at 300. The production container may use up to three CPU cores and
 1 GiB RAM. These are shared-host ceilings, not reserved capacity; gameplay
 qualification still requires load testing the game server and relay together.
 Internal and metadata peer destinations are denied. No public admin listener or unauthenticated allocations.

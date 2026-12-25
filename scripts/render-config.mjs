@@ -18,11 +18,11 @@ fingerprint
 use-auth-secret
 static-auth-secret=${secret}
 min-port=49160
-max-port=49415
+max-port=51207
 user-quota=4
-total-quota=160
+total-quota=1000
 max-bps=1048576
-bps-capacity=167772160
+bps-capacity=1048576000
 stale-nonce=600
 no-tcp-relay
 no-multicast-peers

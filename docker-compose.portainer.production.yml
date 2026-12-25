@@ -9,7 +9,7 @@ services:
     security_opt: [no-new-privileges:true]
     mem_limit: 1g
     memswap_limit: 1g
-    cpus: 2
+    cpus: 3
     tmpfs:
       - /run/bfe:uid=1000,gid=1000,mode=0700
       - /tmp:uid=1000,gid=1000,mode=0700

@@ -10,9 +10,9 @@ test("bounded authenticated dual-stack TURN without port 443", () => {
   for (const line of [
     "use-auth-secret",
     "tls-listening-port=5349",
-    "total-quota=160",
+    "total-quota=1000",
     "min-port=49160",
-    "max-port=49415",
+    "max-port=51207",
     "denied-peer-ip=127.0.0.0-127.255.255.255",
   ])
     assert.ok(s.includes(line));
